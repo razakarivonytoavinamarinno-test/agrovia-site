@@ -1,0 +1,19 @@
+AGROVIA — projet de démonstration
+
+Fichiers :
+- index.html : boutique et générateur QR intégrés (aucune bibliothèque QR externe).
+- manifest.webmanifest, icon.svg, sw.js : installation PWA et cache hors ligne de base.
+
+MISE EN LIGNE GRATUITE
+1. Créez/connectez-vous à un compte GitHub.
+2. Créez un dépôt public nommé agrovia-site.
+3. Téléversez TOUS les fichiers de ce dossier à la racine du dépôt.
+4. Dans Settings > Pages, choisissez Deploy from a branch, branche main, dossier /(root), puis Save.
+5. GitHub affichera l'adresse publique du site. Ouvrez-la sur un téléphone pour vérifier.
+6. Dans le site, cliquez sur Appli : le QR du site pourra alors être téléchargé.
+
+IMPORTANT
+Le site est une maquette de classe. Les prix, notes, avis, stocks, moyens de paiement et opérations ne sont pas vérifiés et ne constituent pas une boutique réelle. Les informations de compte et le panier sont conservés localement sur le navigateur. Il n'y a pas de serveur de commande.
+
+QR PRODUIT
+Chaque QR produit ouvre la page du site avec ?produit=NUMERO et affiche la fiche correspondante. Le QR ne peut être définitif qu'après la publication du site.
