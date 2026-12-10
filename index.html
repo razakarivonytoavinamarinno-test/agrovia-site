@@ -2666,8 +2666,28 @@ function confirmOrder(){var pre=gv("c_pre").trim(),nom=gv("c_nom").trim(),tel=gv
  var wa=C.shop.whatsapp?"https://wa.me/"+C.shop.whatsapp+"?text="+encodeURIComponent(txt):"",ml=C.shop.email?"mailto:"+C.shop.email+"?subject="+encodeURIComponent("Commande "+no)+"&body="+encodeURIComponent(txt):"";
  panel('<h2 style="margin-top:0">Commande '+no+'</h2><div class="note">Dernière étape : envoyez votre commande à '+esc(C.shop.name)+' pour validation'+(pay=="mvola"||pay=="orange"||pay=="airtel"?', avec la référence de votre paiement mobile':'')+'.</div>'+(codes.length?'<div class="note"><b>Vos cartes cadeaux :</b><br>'+codes.join("<br>")+'</div>':'')+'<div class="qrbox" style="text-align:center">'+qrsvg(txt)+'</div><div class="row" style="flex-wrap:wrap;justify-content:center">'+(wa?'<a class="pill" href="'+wa+'" target="_blank" rel="noopener">Envoyer par WhatsApp</a>':'')+(ml?'<a class="pill" href="'+ml+'">Envoyer par e-mail</a>':'')+'<button class="qr" onclick="window.print()">Imprimer</button></div>'+(!wa&&!ml?'<p class="meta">WhatsApp et e-mail non configurés : voir Paramètres.</p>':'')+'<p class="meta">+'+earned+' points ajoutés à la carte '+U.loy+'.</p>');
  if(pay=="card"&&C.pay.cardLink)window.open(C.pay.cardLink,"_blank","noopener")}
-var dp;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e});
-function inst(){if(dp)dp.prompt();else alert("Ouvrez le menu de votre navigateur puis choisissez « Ajouter à l’écran d’accueil ».")}
+var dp=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e});
+function inst(){
+ if(dp){
+  var promptEvent=dp;dp=null;closeAll();
+  promptEvent.prompt();
+  promptEvent.userChoice.then(function(choice){if(choice&&choice.outcome==="accepted"){try{localStorage.setItem("agv_pwa_installed","1")}catch(e){}}}).catch(function(){});
+ }else{
+  alert("Pour installer AGROVIA : ouvrez le menu de votre navigateur puis choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ». Sur iPhone : bouton Partager, puis « Sur l’écran d’accueil ».");
+ }
+}
+function showInstallPopup(){
+ var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+ if(standalone)return;
+ try{
+  if(localStorage.getItem("agv_pwa_installed")==="1")return;
+  var last=Number(localStorage.getItem("agv_install_popup_seen")||0);
+  if(Date.now()-last<3*24*60*60*1000)return;
+  localStorage.setItem("agv_install_popup_seen",String(Date.now()));
+ }catch(e){}
+ panel('<div style="text-align:center;padding:8px 0"><div style="font-size:48px">🌱</div><h2 style="margin:8px 0">Installer AGROVIA</h2><p class="meta">Ajoutez AGROVIA à votre écran d’accueil pour retrouver la boutique comme une application.</p><div class="note" style="text-align:left"><b>⚠️ VERSION DE TEST</b><br>Cette version sert aux essais. Veuillez ne pas effectuer de paiement réel.</div><button class="main-btn" onclick="inst()">Télécharger et installer</button><button class="qr" style="margin-top:10px;width:100%" onclick="closeAll()">Plus tard</button><p class="meta" style="margin:10px 0 0">Installation gratuite · Aucun fichier APK à télécharger</p></div>');
+}
 function qq(x){return /^https?:/.test(x)?qrsvg(x)+'<p class="meta">'+esc(x)+'</p>':'<p class="note">Le QR code sera disponible après la mise en ligne du site.</p>'}
 function dlQR(){if(!/^https?:/.test(siteUrl())){alert("Renseignez d’abord l’adresse du site dans Paramètres.");return}var s=qrsvg(siteUrl());if(s.indexOf("xmlns")<0)s=s.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"');var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s],{type:"image/svg+xml"}));a.download="qr-agrovia.svg";a.click()}
 function App(){var a=C.app,u=siteUrl();
@@ -2675,6 +2695,7 @@ function App(){var a=C.app,u=siteUrl();
 $("pbox").addEventListener("input",refresh);$("pbox").addEventListener("change",refresh);
 document.title=C.shop.name+" – Boutique alimentaire en ligne";
 try{if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js")}catch(e){}
+setTimeout(showInstallPopup,1800);
 
 </script>
 </body>
