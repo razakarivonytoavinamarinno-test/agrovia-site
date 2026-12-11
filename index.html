@@ -153,28 +153,12 @@ a.qr,span.qr{text-decoration:none;display:inline-block;color:var(--ink)}.qr{padd
 .fz button{flex:1;border:0;background:var(--card);color:var(--ink);padding:5px 6px;font:inherit;font-size:.78rem;cursor:pointer;white-space:nowrap}
 .fz button.on{background:var(--green);color:#fff;font-weight:600}
 
-/* Assistant IA AGROVIA */
-#agvAiPanel{position:fixed;right:18px;bottom:18px;width:min(410px,calc(100vw - 24px));height:min(620px,calc(100dvh - 36px));z-index:60;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 55px #0005;display:none;flex-direction:column;overflow:hidden}
-#agvAiPanel.open{display:flex}
-.agv-ai-head{background:#17452a;color:white;padding:13px 15px;display:flex;align-items:center;justify-content:space-between}
-.agv-ai-head button{background:transparent;border:0;color:white;font-size:24px;cursor:pointer}
-#agvAiMessages{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}
-.agv-ai-msg{max-width:90%;padding:10px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem}
-.agv-ai-msg.user{align-self:flex-end;background:#e3efdf;color:#183b29}
-.agv-ai-msg.bot{align-self:flex-start;background:var(--tile);color:var(--ink)}
-.agv-ai-compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
-.agv-ai-compose textarea{flex:1;min-width:0;resize:none;min-height:44px;max-height:110px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
-.agv-ai-compose button{border:0;border-radius:9px;padding:0 15px;background:var(--green);color:white;font:inherit;font-weight:700}
-.agv-ai-status{padding:0 14px 10px;color:var(--mute);font-size:.76rem}
-@media(max-width:560px){#agvAiPanel{right:8px;bottom:8px;width:calc(100vw - 16px);height:min(75dvh,650px)}}
 </style>
 </head>
 <body>
 <header><div class="bar">
 <div class="logo">AGRO<span>VIA</span></div>
-<form class="search" onsubmit="return false"><input id="q" placeholder="Rechercher riz, huile, farine…" aria-label="Rechercher"><button>Chercher</button></form><button id="agvAiOpen" class="cartbtn" type="button" aria-haspopup="dialog" aria-controls="agvAiPanel">✦ IA</button>
-
-<button class="cartbtn" onclick="openCart()" aria-label="Ouvrir le panier">🛒 <span>Panier</span><b id="cnt">0</b></button>
+<form class="search" onsubmit="return false"><input id="q" placeholder="Rechercher riz, huile, farine…" aria-label="Rechercher"><button>Chercher</button></form><button class="cartbtn" onclick="openCart()" aria-label="Ouvrir le panier">🛒 <span>Panier</span><b id="cnt">0</b></button>
 </div>
 <nav><div class="in" id="cats"></div></nav></header>
 
@@ -2802,7 +2786,26 @@ var R=[
 {n:"Mousse au chocolat",e:"🍫",m:25,tags:"dessert chocolat vegetarien creme gouter fete",ing:[["Chocolat noir","Chocolat noir",2,"tablettes"],["Crème fraîche","Crème fraîche",1,"pot"],[0,"Œufs",4,"pièces"],["Sucre","Sucre",2,"c. à soupe"]],s:["Faire fondre le chocolat au bain-marie, ajouter les jaunes d’œufs.","Monter les blancs en neige avec le sucre.","Incorporer délicatement les blancs puis la crème au chocolat.","Réserver 3 heures au frais avant de servir."]},
 {n:"Gâteau au yaourt",e:"🎂",m:45,tags:"dessert gateau gouter vegetarien yaourt facile",ing:[["Yaourt","Yaourt nature",1,"pot"],["Farine","Farine",3,"pots"],["Sucre","Sucre",2,"pots"],["Huile","Huile",1,"pot"],[0,"Œufs",3,"pièces"],[0,"Levure chimique",1,"sachet"]],s:["Verser le yaourt dans un saladier, garder le pot comme mesure.","Ajouter sucre, œufs, huile, farine et levure en mélangeant.","Cuire au four 35 minutes, thermostat moyen."]},
 {n:"Riz au lait et au miel",e:"🍯",m:35,tags:"dessert riz lait miel vanille vegetarien malgache",ing:[["Riz parfumé","Riz parfumé",.15,"kg"],["Lait UHT","Lait",1,"L"],["Miel","Miel de Madagascar",2,"c. à soupe"],["Sucre","Sucre",2,"c. à soupe"],[0,"Vanille de Madagascar",1,"gousse"]],s:["Chauffer le lait avec la vanille fendue.","Ajouter le riz et cuire à feu doux 25 minutes en remuant.","Sucrer, napper de miel et servir tiède ou froid."]},
-{n:"Beignets sucrés (mofo)",e:"🍩",m:40,tags:"dessert gouter beignets mofo vegetarien farine sucre friture malgache",ing:[["Farine","Farine",300,"g"],["Sucre","Sucre",50,"g"],["Lait UHT","Lait",.2,"L"],["Huile","Huile de friture",.5,"L"],[0,"Œuf",1,"pièce"],[0,"Levure",1,"sachet"]],s:["Mélanger farine, sucre, levure, œuf et lait en une pâte souple.","Laisser lever 30 minutes.","Frire des cuillerées de pâte dans l’huile chaude jusqu’à dorure.","Égoutter et saupoudrer de sucre."]}
+{n:"Beignets sucrés (mofo)",e:"🍩",m:40,tags:"dessert gouter beignets mofo vegetarien farine sucre friture malgache",ing:[["Farine","Farine",300,"g"],["Sucre","Sucre",50,"g"],["Lait UHT","Lait",.2,"L"],["Huile","Huile de friture",.5,"L"],[0,"Œuf",1,"pièce"],[0,"Levure",1,"sachet"]],s:["Mélanger farine, sucre, levure, œuf et lait en une pâte souple.","Laisser lever 30 minutes.","Frire des cuillerées de pâte dans l’huile chaude jusqu’à dorure.","Égoutter et saupoudrer de sucre."]},
+{n:"Akoho ritra (poulet mijoté)",e:"🍗",m:55,tags:"malgache poulet tomate mijote traditionnel",ing:[["Poulet","Poulet en morceaux",1,"kg"],["Oignons","Oignons",.25,"kg"],["Tomates","Tomates",.4,"kg"],[0,"Ail et gingembre",2,"gousses"],["Huile","Huile",2,"c. à soupe"],["Sel","Sel",0,""],["Riz long grain","Riz blanc",.4,"kg"]],s:["Faire revenir les morceaux de poulet dans l’huile.","Ajouter les oignons, les tomates, l’ail et le gingembre.","Verser un peu d’eau, couvrir et laisser mijoter 35 à 40 minutes.","Saler et servir avec du riz."]},
+{n:"Hen'omby sy ovy (bœuf aux pommes de terre)",e:"🥘",m:60,tags:"malgache boeuf pommes de terre mijote viande",ing:[["Zébu bio","Zébu en morceaux",.7,"kg"],["Pommes de terre","Pommes de terre",.7,"kg"],["Oignons","Oignons",.2,"kg"],["Tomates","Tomates",.3,"kg"],["Huile","Huile",2,"c. à soupe"],["Sel","Sel",0,""]],s:["Faire dorer le zébu avec l’huile et les oignons.","Ajouter les tomates et couvrir d’eau.","Laisser mijoter 30 minutes puis ajouter les pommes de terre en morceaux.","Poursuivre la cuisson jusqu’à ce que la viande et les pommes de terre soient tendres."]},
+{n:"Lasagnes à la viande",e:"🍝",m:75,tags:"pates lasagnes boeuf fromage four famille",ing:[["Pâtes","Feuilles de lasagnes",250,"g"],["Viande hachée","Viande hachée de zébu",.5,"kg"],["Tomates","Tomates",.5,"kg"],["Oignons","Oignons",.2,"kg"],["Fromage","Emmental râpé",150,"g"],["Lait UHT","Lait",.5,"L"],["Farine","Farine",40,"g"],["Beurre","Beurre",40,"g"]],s:["Faire revenir la viande avec l’oignon et les tomates.","Préparer une sauce blanche avec le beurre, la farine et le lait.","Alterner les feuilles de lasagnes, la viande et la sauce dans un plat.","Parsemer de fromage et cuire au four environ 40 minutes."]},
+{n:"Poisson au coco",e:"🐟",m:35,tags:"poisson coco lait de coco malgache plat",ing:[["Poisson","Filets de poisson",.7,"kg"],[0,"Lait de coco",40,"cl"],["Oignons","Oignons",.2,"kg"],["Tomates","Tomates",.3,"kg"],[0,"Ail et gingembre",2,"gousses"],["Huile","Huile",1,"c. à soupe"],["Sel","Sel",0,""]],s:["Faire revenir les oignons, l’ail et le gingembre.","Ajouter les tomates et cuire quelques minutes.","Verser le lait de coco puis ajouter le poisson.","Laisser cuire doucement jusqu’à ce que le poisson soit bien cuit."]},
+{n:"Salade de pommes de terre",e:"🥗",m:30,tags:"salade pommes de terre vegetarien froid entree",ing:[["Pommes de terre","Pommes de terre",.8,"kg"],["Carottes","Carottes",.2,"kg"],[0,"Œufs",3,"pièces"],["Oignons","Oignons",.1,"kg"],["Huile","Huile",2,"c. à soupe"],[0,"Vinaigre",1,"c. à soupe"],["Sel","Sel",0,""]],s:["Cuire les pommes de terre et les carottes dans l’eau.","Cuire les œufs séparément et les laisser refroidir.","Couper les ingrédients en morceaux et ajouter l’oignon.","Assaisonner avec l’huile, le vinaigre et le sel."]},
+{n:"Omelette aux tomates",e:"🍳",m:15,tags:"rapide oeufs tomate vegetarien petit dejeuner",ing:[[0,"Œufs",4,"pièces"],["Tomates","Tomates",.2,"kg"],["Oignons","Oignons",.1,"kg"],["Huile","Huile",1,"c. à soupe"],["Sel","Sel",0,""]],s:["Battre les œufs avec une pincée de sel.","Faire revenir l’oignon et les tomates dans une poêle.","Verser les œufs battus.","Cuire à feu doux jusqu’à ce que l’omelette soit prise."]},
+{n:"Poulet aux champignons",e:"🍄",m:40,tags:"poulet champignons creme plat famille",ing:[["Poulet","Poulet en morceaux",.7,"kg"],["Champignons","Champignons",.25,"kg"],["Oignons","Oignons",.15,"kg"],["Crème fraîche","Crème fraîche",1,"pot"],["Huile","Huile",1,"c. à soupe"],["Sel","Sel",0,""]],s:["Faire dorer le poulet dans une poêle avec l’huile.","Ajouter les oignons et les champignons émincés.","Cuire jusqu’à ce que le poulet soit bien cuit.","Ajouter la crème, mélanger et laisser chauffer quelques minutes."]},
+{n:"Gratin de chou-fleur",e:"🥦",m:50,tags:"vegetarien chou fleur gratin fromage four",ing:[["Chou-fleur","Chou-fleur",1,"pièce"],["Lait UHT","Lait",.4,"L"],["Farine","Farine",30,"g"],["Beurre","Beurre",30,"g"],["Fromage","Emmental râpé",100,"g"],["Sel","Sel",0,""]],s:["Séparer le chou-fleur en bouquets et le cuire à l’eau jusqu’à ce qu’il soit tendre.","Préparer une sauce blanche avec le beurre, la farine et le lait.","Disposer le chou-fleur dans un plat et napper de sauce.","Ajouter le fromage et faire gratiner au four."]},
+{n:"Riz aux légumes et au poulet",e:"🍚",m:35,tags:"riz poulet legumes rapide plat complet",ing:[["Riz parfumé","Riz parfumé",.4,"kg"],["Poulet","Poulet en morceaux",.4,"kg"],["Carottes","Carottes",.2,"kg"],["Petits pois","Petits pois surgelés",.2,"kg"],["Oignons","Oignons",.1,"kg"],["Huile","Huile",2,"c. à soupe"],["Sel","Sel",0,""]],s:["Cuire le riz et le réserver.","Faire revenir le poulet en petits morceaux dans l’huile.","Ajouter les légumes et cuire jusqu’à ce qu’ils soient tendres et le poulet bien cuit.","Mélanger avec le riz et rectifier l’assaisonnement."]},
+{n:"Soupe de poisson",e:"🍲",m:40,tags:"poisson soupe legumes entree",ing:[["Poisson","Filets de poisson",.5,"kg"],["Carottes","Carottes",.2,"kg"],["Pommes de terre","Pommes de terre",.3,"kg"],["Tomates","Tomates",.2,"kg"],["Oignons","Oignons",.1,"kg"],["Sel","Sel",0,""],[0,"Eau",1.2,"L"]],s:["Faire revenir l’oignon et les tomates dans une casserole.","Ajouter l’eau, les carottes et les pommes de terre en morceaux.","Cuire jusqu’à ce que les légumes commencent à devenir tendres.","Ajouter le poisson et poursuivre la cuisson jusqu’à ce qu’il soit bien cuit."]},
+{n:"Tarte aux pommes",e:"🥧",m:55,tags:"dessert pomme tarte four gouter",ing:[["Farine","Farine",250,"g"],["Beurre","Beurre",100,"g"],["Sucre","Sucre",70,"g"],["Pommes","Pommes",.5,"kg"],[0,"Œuf",1,"pièce"]],s:["Mélanger la farine, le beurre et la moitié du sucre pour former une pâte.","Étaler la pâte dans un moule.","Disposer les pommes coupées en fines tranches et saupoudrer du reste de sucre.","Cuire au four environ 35 minutes."]},
+{n:"Banane au jus d’orange",e:"🍌",m:15,tags:"dessert banane rapide poele fruit",ing:[["Bananes","Bananes",4,"pièces"],["Beurre","Beurre",20,"g"],["Sucre","Sucre",2,"c. à soupe"],[0,"Jus d’orange",5,"cl"]],s:["Éplucher les bananes et les couper en deux dans la longueur.","Faire fondre le beurre dans une poêle et ajouter le sucre.","Faire dorer les bananes des deux côtés.","Ajouter le jus d’orange et laisser réduire quelques instants."]},
+{n:"Salade de fruits frais",e:"🍍",m:20,tags:"dessert fruits frais salade sans cuisson",ing:[["Bananes","Bananes",2,"pièces"],["Ananas","Ananas",.5,"pièce"],["Oranges","Oranges",2,"pièces"],["Pommes","Pommes",2,"pièces"],[0,"Jus de citron",1,"c. à soupe"]],s:["Laver et éplucher les fruits nécessaires.","Couper les fruits en petits morceaux.","Ajouter le jus de citron et mélanger délicatement.","Réserver au frais avant de servir."]},
+{n:"Mofo akondro (beignets de banane)",e:"🍌",m:30,tags:"malgache dessert banane beignets gouter",ing:[["Bananes","Bananes",4,"pièces"],["Farine","Farine",150,"g"],["Sucre","Sucre",30,"g"],["Lait UHT","Lait",.1,"L"],["Huile","Huile de friture",.5,"L"],[0,"Levure chimique",1,"sachet"]],s:["Écraser les bananes dans un saladier.","Ajouter la farine, le sucre, la levure et le lait pour obtenir une pâte épaisse.","Faire chauffer l’huile et déposer de petites portions de pâte.","Cuire jusqu’à ce que les beignets soient dorés puis égoutter."]},
+{n:"Cookies aux pépites de chocolat",e:"🍪",m:25,tags:"dessert chocolat biscuits gouter four",ing:[["Farine","Farine",200,"g"],["Beurre","Beurre",100,"g"],["Sucre","Sucre",100,"g"],[0,"Œuf",1,"pièce"],["Chocolat noir","Chocolat noir",100,"g"],[0,"Levure chimique",1,"c. à café"]],s:["Mélanger le beurre ramolli et le sucre.","Ajouter l’œuf, puis la farine et la levure.","Incorporer le chocolat coupé en petits morceaux.","Former des boules et cuire au four environ 12 minutes."]},
+{n:"Compote de mangue",e:"🥭",m:20,tags:"dessert mangue fruit compote",ing:[["Mangues","Mangues",3,"pièces"],["Sucre","Sucre",1,"c. à soupe"],[0,"Jus de citron",1,"c. à café"],[0,"Eau",5,"cl"]],s:["Éplucher les mangues et couper la chair en morceaux.","Mettre les morceaux dans une casserole avec l’eau.","Cuire à feu doux jusqu’à ce que les fruits soient fondants.","Écraser à la fourchette puis ajouter le sucre et le citron selon le goût."]},
+{n:"Salade de concombre",e:"🥒",m:15,tags:"salade concombre entree vegetarien frais",ing:[[0,"Concombres",2,"pièces"],["Tomates","Tomates",.2,"kg"],["Oignons","Oignons",.1,"kg"],[0,"Vinaigre",1,"c. à soupe"],["Huile","Huile",1,"c. à soupe"],["Sel","Sel",0,""]],s:["Laver les légumes et couper le concombre en fines rondelles.","Couper les tomates et émincer l’oignon.","Mélanger les légumes dans un saladier.","Assaisonner avec le vinaigre, l’huile et le sel."]},
+{n:"Porridge d’avoine",e:"🥣",m:12,tags:"petit dejeuner avoine lait rapide",ing:[[0,"Flocons d’avoine",80,"g"],["Lait UHT","Lait",.3,"L"],["Sucre","Sucre",1,"c. à soupe"],[0,"Vanille de Madagascar",1,"pincée"]],s:["Verser les flocons et le lait dans une casserole.","Chauffer doucement en remuant régulièrement.","Cuire jusqu’à obtenir une texture crémeuse.","Ajouter le sucre et la vanille puis servir chaud."]},
+{n:"Poisson pané maison",e:"🐟",m:25,tags:"poisson pane repas rapide",ing:[["Poisson","Filets de poisson",.5,"kg"],["Farine","Farine",60,"g"],[0,"Œufs",2,"pièces"],["Chapelure","Chapelure",100,"g"],["Huile","Huile",3,"c. à soupe"],["Sel","Sel",0,""]],s:["Couper les filets en portions et les sécher avec du papier absorbant.","Passer chaque morceau dans la farine, l’œuf battu puis la chapelure.","Faire chauffer l’huile dans une poêle.","Cuire les morceaux jusqu’à ce qu’ils soient dorés et bien cuits à cœur."]}
 ];
 var STOP=" je veux faire une des avec pour les que quoi idee idees recette recettes manger cuisiner dans sur avoir donne moi repas plat plats soir midi pas qui est mon mes sans peux ";
 var rp=4,rcur=[],rlast="",rmsg="";
@@ -2944,38 +2947,5 @@ function pwAdd(){var w=pwVal();if(!w)return;var k=custIdx(pI,w);cart[k]=(cart[k]
 drawCats();drawFm();draw();
 </script>
 
-<section id="agvAiPanel" role="dialog" aria-modal="false" aria-label="Assistant IA AGROVIA">
- <div class="agv-ai-head"><div><b>✦ AGROVIA IA</b><div style="font-size:.75rem;color:#dcebd9">Assistant conversationnel</div></div><button type="button" id="agvAiClose" aria-label="Fermer">×</button></div>
- <div id="agvAiMessages" aria-live="polite"><div class="agv-ai-msg bot">Bonjour ! Je suis l’assistant AGROVIA. Pose-moi une question en français, malagasy ou anglais.</div></div>
- <div class="agv-ai-status" id="agvAiStatus">Les messages restent dans cette session de navigateur.</div>
- <form class="agv-ai-compose" id="agvAiForm"><textarea id="agvAiInput" rows="2" maxlength="3000" placeholder="Écris ton message…" aria-label="Message à l’assistant"></textarea><button id="agvAiSend" type="submit">Envoyer</button></form>
-</section>
-<script src="ai-config.js"></script>
-<script>
-(function(){
- const panel=document.getElementById('agvAiPanel'),open=document.getElementById('agvAiOpen'),close=document.getElementById('agvAiClose');
- const form=document.getElementById('agvAiForm'),input=document.getElementById('agvAiInput'),messages=document.getElementById('agvAiMessages'),status=document.getElementById('agvAiStatus'),send=document.getElementById('agvAiSend');
- const history=[];
- function add(text,who){const el=document.createElement('div');el.className='agv-ai-msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
- function setOpen(v){panel.classList.toggle('open',v);if(v)input.focus();}
- open.addEventListener('click',()=>setOpen(true));close.addEventListener('click',()=>setOpen(false));
- form.addEventListener('submit',async e=>{
-  e.preventDefault();const message=input.value.trim();if(!message||send.disabled)return;
-  add(message,'user');history.push({role:'user',content:message});input.value='';send.disabled=true;send.textContent='…';status.textContent='AGROVIA IA réfléchit…';
-  try{
-   const endpoint=(window.AGROVIA_AI_ENDPOINT||'/api/chat').trim();
-   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-12)})});
-   const data=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(data.error||'Service IA indisponible.');
-   if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('Réponse IA vide.');
-   add(data.reply,'bot');history.push({role:'assistant',content:data.reply});status.textContent='Assistant connecté · historique conservé pendant cette session.';
-  }catch(err){
-   const msg=String(err.message||'Erreur de connexion.');
-   add(msg.includes('Failed to fetch')||msg.includes('NetworkError')?'Je ne suis pas encore connecté au serveur IA. Le serveur doit être déployé et configuré par le propriétaire.':msg,'bot');
-   history.pop();status.textContent='Connexion au serveur IA non disponible.';
-  }finally{send.disabled=false;send.textContent='Envoyer';input.focus();}
- });
-})();
-</script>
 </body>
 </html>
