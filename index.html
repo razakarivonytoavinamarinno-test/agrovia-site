@@ -152,12 +152,27 @@ a.qr,span.qr{text-decoration:none;display:inline-block;color:var(--ink)}.qr{padd
 .fz{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
 .fz button{flex:1;border:0;background:var(--card);color:var(--ink);padding:5px 6px;font:inherit;font-size:.78rem;cursor:pointer;white-space:nowrap}
 .fz button.on{background:var(--green);color:#fff;font-weight:600}
+
+/* Assistant IA AGROVIA */
+#agvAiPanel{position:fixed;right:18px;bottom:18px;width:min(410px,calc(100vw - 24px));height:min(620px,calc(100dvh - 36px));z-index:60;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 55px #0005;display:none;flex-direction:column;overflow:hidden}
+#agvAiPanel.open{display:flex}
+.agv-ai-head{background:#17452a;color:white;padding:13px 15px;display:flex;align-items:center;justify-content:space-between}
+.agv-ai-head button{background:transparent;border:0;color:white;font-size:24px;cursor:pointer}
+#agvAiMessages{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}
+.agv-ai-msg{max-width:90%;padding:10px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem}
+.agv-ai-msg.user{align-self:flex-end;background:#e3efdf;color:#183b29}
+.agv-ai-msg.bot{align-self:flex-start;background:var(--tile);color:var(--ink)}
+.agv-ai-compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.agv-ai-compose textarea{flex:1;min-width:0;resize:none;min-height:44px;max-height:110px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+.agv-ai-compose button{border:0;border-radius:9px;padding:0 15px;background:var(--green);color:white;font:inherit;font-weight:700}
+.agv-ai-status{padding:0 14px 10px;color:var(--mute);font-size:.76rem}
+@media(max-width:560px){#agvAiPanel{right:8px;bottom:8px;width:calc(100vw - 16px);height:min(75dvh,650px)}}
 </style>
 </head>
 <body>
 <header><div class="bar">
 <div class="logo">AGRO<span>VIA</span></div>
-<form class="search" onsubmit="return false"><input id="q" placeholder="Rechercher riz, huile, farine…" aria-label="Rechercher"><button>Chercher</button></form>
+<form class="search" onsubmit="return false"><input id="q" placeholder="Rechercher riz, huile, farine…" aria-label="Rechercher"><button>Chercher</button></form><button id="agvAiOpen" class="cartbtn" type="button" aria-haspopup="dialog" aria-controls="agvAiPanel">✦ IA</button>
 
 <button class="cartbtn" onclick="openCart()" aria-label="Ouvrir le panier">🛒 <span>Panier</span><b id="cnt">0</b></button>
 </div>
@@ -2927,6 +2942,40 @@ function pwSet(w){$("pw").value=w;pwUpd()}
 function pwUpd(){var w=pwVal();$("pp").textContent=w?fmtKg(w)+" = "+ar(custPrice(pI,w)):"Poids entre 0,5 et 200 kg"}
 function pwAdd(){var w=pwVal();if(!w)return;var k=custIdx(pI,w);cart[k]=(cart[k]||0)+1;upd();closeAll();openCart()}
 drawCats();drawFm();draw();
+</script>
+
+<section id="agvAiPanel" role="dialog" aria-modal="false" aria-label="Assistant IA AGROVIA">
+ <div class="agv-ai-head"><div><b>✦ AGROVIA IA</b><div style="font-size:.75rem;color:#dcebd9">Assistant conversationnel</div></div><button type="button" id="agvAiClose" aria-label="Fermer">×</button></div>
+ <div id="agvAiMessages" aria-live="polite"><div class="agv-ai-msg bot">Bonjour ! Je suis l’assistant AGROVIA. Pose-moi une question en français, malagasy ou anglais.</div></div>
+ <div class="agv-ai-status" id="agvAiStatus">Les messages restent dans cette session de navigateur.</div>
+ <form class="agv-ai-compose" id="agvAiForm"><textarea id="agvAiInput" rows="2" maxlength="3000" placeholder="Écris ton message…" aria-label="Message à l’assistant"></textarea><button id="agvAiSend" type="submit">Envoyer</button></form>
+</section>
+<script src="ai-config.js"></script>
+<script>
+(function(){
+ const panel=document.getElementById('agvAiPanel'),open=document.getElementById('agvAiOpen'),close=document.getElementById('agvAiClose');
+ const form=document.getElementById('agvAiForm'),input=document.getElementById('agvAiInput'),messages=document.getElementById('agvAiMessages'),status=document.getElementById('agvAiStatus'),send=document.getElementById('agvAiSend');
+ const history=[];
+ function add(text,who){const el=document.createElement('div');el.className='agv-ai-msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
+ function setOpen(v){panel.classList.toggle('open',v);if(v)input.focus();}
+ open.addEventListener('click',()=>setOpen(true));close.addEventListener('click',()=>setOpen(false));
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();const message=input.value.trim();if(!message||send.disabled)return;
+  add(message,'user');history.push({role:'user',content:message});input.value='';send.disabled=true;send.textContent='…';status.textContent='AGROVIA IA réfléchit…';
+  try{
+   const endpoint=(window.AGROVIA_AI_ENDPOINT||'/api/chat').trim();
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-12)})});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(data.error||'Service IA indisponible.');
+   if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('Réponse IA vide.');
+   add(data.reply,'bot');history.push({role:'assistant',content:data.reply});status.textContent='Assistant connecté · historique conservé pendant cette session.';
+  }catch(err){
+   const msg=String(err.message||'Erreur de connexion.');
+   add(msg.includes('Failed to fetch')||msg.includes('NetworkError')?'Je ne suis pas encore connecté au serveur IA. Le serveur doit être déployé et configuré par le propriétaire.':msg,'bot');
+   history.pop();status.textContent='Connexion au serveur IA non disponible.';
+  }finally{send.disabled=false;send.textContent='Envoyer';input.focus();}
+ });
+})();
 </script>
 </body>
 </html>
